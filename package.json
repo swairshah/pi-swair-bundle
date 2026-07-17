@@ -1,0 +1,49 @@
+{
+  "name": "pi-swair-bundle",
+  "version": "0.1.0",
+  "description": "Swair's curated Pi extension bundle",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "pi-package",
+    "pi",
+    "extensions"
+  ],
+  "scripts": {
+    "check": "node ./scripts/check.mjs",
+    "sync:local": "bash ./scripts/sync-local.sh",
+    "test": "npm run check"
+  },
+  "dependencies": {
+    "pi-btw": "0.4.1",
+    "pi-comview": "https://github.com/swairshah/pi-comview/archive/2f373c46e51400d5d3ee2bc52de8fc66f9f9510d.tar.gz",
+    "pi-web-access": "0.13.0"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@mariozechner/pi-coding-agent": "*"
+  },
+  "peerDependenciesMeta": {
+    "@earendil-works/pi-coding-agent": {
+      "optional": true
+    },
+    "@mariozechner/pi-coding-agent": {
+      "optional": true
+    }
+  },
+  "pi": {
+    "extensions": [
+      "./extensions",
+      "./vendor/pi-canvas/index.ts",
+      "./vendor/pi-magazine/index.ts",
+      "./node_modules/pi-btw/extensions/btw.ts",
+      "./node_modules/pi-comview/extensions",
+      "./node_modules/pi-web-access/index.ts"
+    ],
+    "skills": [
+      "./vendor/pi-btw/skills",
+      "./node_modules/pi-web-access/skills"
+    ]
+  }
+}
